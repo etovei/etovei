@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ETOVEI — магазин товаров для активного отдыха, рыбалки и кемпинга. Удочки, катушки, палатки, складная мебель и аксессуары. Доставка по всей России.">
+    <meta name="keywords" content="ETOVEI, рыбалка, кемпинг, туризм, удочка, катушка, палатка, складной стол, активный отдых, товары для рыбалки">
+    <title>ETOVEI — Товары для активного отдыха и рыбалки</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== Header / Navigation ===== -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#home" class="logo">
+                <span class="logo-text">ETOVEI</span>
+                <span class="logo-sub">активный отдых и рыбалка</span>
+            </a>
+            <nav class="nav" id="nav">
+                <a href="#home" class="nav-link active">Главная</a>
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#about" class="nav-link">О нас</a>
+                <a href="#delivery" class="nav-link">Доставка</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+                        <path d="M3 6h18"/>
+                        <path d="M16 10a4 4 0 0 1-8 0"/>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="burger" id="burger" aria-label="Меню">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <p class="hero-tagline">Добро пожаловать в</p>
+                <h1 class="hero-title">ETOVEI</h1>
+                <p class="hero-description">
+                    Товары для активного отдыха, рыбалки и кемпинга.<br>
+                    Всё для ваших приключений на природе —<br>
+                    от удочки до палатки.
+                </p>
+                <div class="hero-actions">
+                    <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+                    <a href="#about" class="btn btn-outline">О компании</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <span>Прокрутите вниз</span>
+            <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
+                <path d="M10 0v28M2 20l8 8 8-8" stroke="currentColor" stroke-width="2"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ===== Features Bar ===== -->
+    <section class="features">
+        <div class="container features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+                <h3>Гарантия качества</h3>
+                <p>Проверенный товар для любых условий</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="1" y="3" width="15" height="13" rx="2"/>
+                        <path d="M16 8h4l3 3v5h-7"/>
+                        <circle cx="5.5" cy="18.5" r="2.5"/>
+                        <circle cx="18.5" cy="18.5" r="2.5"/>
+                    </svg>
+                </div>
+                <h3>Доставка по РФ</h3>
+                <p>Отправляем во все регионы России</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <path d="M2 10h20"/>
+                        <path d="M6 15h4"/>
+                    </svg>
+                </div>
+                <h3>Удобная оплата</h3>
+                <p>Картой онлайн, СБП или при получении</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                        <path d="M3 3v5h5"/>
+                    </svg>
+                </div>
+                <h3>Возврат 14 дней</h3>
+                <p>Если товар не подошёл — вернём деньги</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Catalog Section ===== -->
+    <section class="catalog" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Наш ассортимент</p>
+                <h2 class="section-title">Каталог товаров</h2>
+                <p class="section-subtitle">Товары из нашего магазина на OZON — теперь с дополнительной скидкой 30%</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Все товары</button>
+                <button class="filter-btn" data-filter="fishing">Рыбалка</button>
+                <button class="filter-btn" data-filter="camping">Кемпинг</button>
+                <button class="filter-btn" data-filter="accessories">Аксессуары</button>
+                <button class="filter-btn" data-filter="other">Разное</button>
+            </div>
+
+            <div class="catalog-info">
+                <span>Найдено товаров: <strong id="productCount">0</strong></span>
+                <span class="discount-badge">Скидка 30% от цены OZON</span>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products rendered dynamically by JS -->
+            </div>
+
+            <div class="catalog-notice">
+                <p>Каталог постоянно пополняется. Следите за обновлениями!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== About Section ===== -->
+    <section class="about" id="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <p class="section-tag">О компании</p>
+                <h2 class="section-title">ETOVEI — надёжный партнёр на природе</h2>
+                <p class="about-paragraph">
+                    ETOVEI — это бренд товаров для активного отдыха, рыбалки и кемпинга. Мы специализируемся на отборе качественных изделий для тех, кто любит природу: рыболовов, туристов, охотников и любителей кемпинга.
+                </p>
+                <p class="about-paragraph">
+                    Наша миссия — обеспечить вас надёжным снаряжением по честным ценам. Мы работаем напрямую с производителями, чтобы предложить вам лучший выбор удочек, палаток, складной мебели и аксессуаров для отдыха на природе.
+                </p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <span class="stat-number">49</span>
+                        <span class="stat-label">товаров в каталоге</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">85</span>
+                        <span class="stat-label">регионов доставки</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30%</span>
+                        <span class="stat-label">скидка от цены OZON</span>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-card">
+                    <div class="about-card-icon">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 2v6M12 16v6M2 12h6M16 12h6"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <path d="M8 8l-3-3M16 8l3-3M8 16l-3 3M16 16l3 3"/>
+                        </svg>
+                    </div>
+                    <h3>Почему ETOVEI?</h3>
+                    <ul class="about-list">
+                        <li>Только проверенные товары для активного отдыха</li>
+                        <li>Цены на 30% ниже, чем на OZON</li>
+                        <li>Быстрая обработка и отправка заказов</li>
+                        <li>Отзывчивая служба поддержки</li>
+                        <li>Гарантия возврата в течение 14 дней</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Delivery Section ===== -->
+    <section class="delivery" id="delivery">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Доставка и оплата</p>
+                <h2 class="section-title">Как получить заказ</h2>
+            </div>
+            <div class="delivery-grid">
+                <div class="delivery-step">
+                    <div class="step-number">1</div>
+                    <h3>Оформление заказа</h3>
+                    <p>Добавьте товары в корзину и оформите заказ на сайте. Укажите адрес доставки.</p>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">2</div>
+                    <h3>Подтверждение</h3>
+                    <p>Наш менеджер свяжется с вами для подтверждения заказа и уточнения деталей.</p>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">3</div>
+                    <h3>Отправка</h3>
+                    <p>Отправляем заказ СДЭК, Почтой России или Boxberry. Отправка в течение 1-2 дней.</p>
+                </div>
+                <div class="delivery-step">
+                    <div class="step-number">4</div>
+                    <h3>Получение</h3>
+                    <p>Получите товар в пункте выдачи или курьером. Оплата при получении или онлайн.</p>
+                </div>
+            </div>
+            <div class="payment-methods">
+                <p class="payment-title">Способы оплаты:</p>
+                <div class="payment-icons">
+                    <span class="payment-icon">Visa</span>
+                    <span class="payment-icon">Mastercard</span>
+                    <span class="payment-icon">Мир</span>
+                    <span class="payment-icon">СБП</span>
+                    <span class="payment-icon">Наличными при получении</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Contacts Section ===== -->
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-tag">Связаться с нами</p>
+                <h2 class="section-title">Контакты</h2>
+                <p class="section-subtitle">Мы всегда рады ответить на ваши вопросы</p>
+            </div>
+            <div class="contacts-grid">
+                <div class="contact-info-block">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Телефон</p>
+                            <a href="tel:+78000000000" class="contact-value">8 (800) 000-00-00</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Email</p>
+                            <a href="mailto:info@etovei.com" class="contact-value">info@etovei.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Адрес</p>
+                            <p class="contact-value">Россия, интернет-магазин etovei.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="contact-label">Режим работы</p>
+                            <p class="contact-value">Ежедневно, 9:00 — 21:00 (МСК)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper">
+                    <form class="contact-form" id="contactForm">
+                        <h3 class="form-title">Напишите нам</h3>
+                        <div class="form-group">
+                            <label for="name">Ваше имя</label>
+                            <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email или телефон</label>
+                            <input type="text" id="email" name="email" placeholder="example@mail.ru" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Ваш вопрос или сообщение..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Отправить сообщение</button>
+                        <p class="form-notice">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col footer-brand">
+                <a href="#home" class="logo">
+                    <span class="logo-text">ETOVEI</span>
+                </a>
+                <p class="footer-tagline">Товары для активного отдыха и рыбалки.<br>Доставка по всей России.</p>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Навигация</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#delivery">Доставка</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Каталог</h4>
+                <ul class="footer-links">
+                    <li><a href="#catalog">Рыбалка</a></li>
+                    <li><a href="#catalog">Кемпинг</a></li>
+                    <li><a href="#catalog">Аксессуары</a></li>
+                    <li><a href="#catalog">Разное</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-legal">
+                <h4 class="footer-title">Реквизиты</h4>
+                <div class="legal-info">
+                    <p class="legal-name">ИП ЛЮ ЧЖИЧУНЬ</p>
+                    <p class="legal-line">ОГРНИП: 326910000008922</p>
+                    <p class="legal-line">ИНН: 616617798376</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 ETOVEI (ИП ЛЮ ЧЖИЧУНЬ). Все права защищены.</p>
+                <div class="footer-docs">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Публичная оферта</a>
+                    <a href="#">Условия возврата</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Cart Modal ===== -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-header">
+                <h3>Корзина</h3>
+                <button class="cart-close" id="cartClose" aria-label="Закрыть">&times;</button>
+            </div>
+            <div class="cart-body" id="cartBody">
+                <p class="cart-empty">Ваша корзина пуста</p>
+            </div>
+            <div class="cart-footer" id="cartFooter" style="display:none;">
+                <div class="cart-total">
+                    <span>Итого:</span>
+                    <span class="cart-total-price" id="cartTotal">0 ₽</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Toast Notification ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script src="js/products-data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

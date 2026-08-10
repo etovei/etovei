@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OZON 产品导出工具 - ETOVEI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f4f0;
+            color: #2D5F3F;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header {
+            background: linear-gradient(135deg, #2D5F3F, #1a3d28);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; }
+        .header p { opacity: 0.9; font-size: 15px; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .step {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .step-num {
+            background: #D4912A;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .step-content h3 { font-size: 16px; margin-bottom: 6px; color: #2D5F3F; }
+        .step-content p { font-size: 14px; color: #555; margin-bottom: 8px; }
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 10px 0;
+            position: relative;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #D4912A;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .copy-btn:hover { background: #b87d22; }
+        .copy-btn.copied { background: #2D5F3F; }
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        .alert strong { color: #856404; }
+        .success {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+        .btn {
+            display: inline-block;
+            background: #2D5F3F;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn:hover { background: #1a3d28; }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #2D5F3F;
+            padding: 14px 18px;
+            border-radius: 0 8px 8px 0;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>OZON 产品导出工具</h1>
+            <p>将 OZON 店铺全部 113 个产品数据导出为 JSON 文件，用于同步到 etovei.com 独立站</p>
+        </div>
+
+        <div class="card">
+            <div class="step">
+                <div class="step-num">1</div>
+                <div class="step-content">
+                    <h3>登录 OZON 卖家后台</h3>
+                    <p>在浏览器中打开 <a href="https://seller.ozon.ru" target="_blank">seller.ozon.ru</a> 并登录你的卖家账号</p>
+                    <div class="info-box">确保你能看到商品列表页面，说明已成功登录</div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">2</div>
+                <div class="step-content">
+                    <h3>打开浏览器开发者控制台</h3>
+                    <p>在 seller.ozon.ru 页面上，按以下快捷键打开控制台：</p>
+                    <div class="info-box">
+                        <strong>Windows / Linux：</strong>按 <kbd>F12</kbd> 或 <kbd>Ctrl + Shift + J</kbd><br>
+                        <strong>Mac：</strong>按 <kbd>Cmd + Option + J</kbd>
+                    </div>
+                    <p>然后点击顶部标签栏的 <strong>「Console / 控制台」</strong> 标签</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">3</div>
+                <div class="step-content">
+                    <h3>复制并粘贴以下代码到控制台</h3>
+                    <p>将下方代码完整复制，粘贴到控制台中，然后按 <kbd>Enter</kbd> 运行</p>
+                    <div class="code-block" id="codeBlock">
+                        <button class="copy-btn" onclick="copyCode()">复制代码</button>
+<textarea id="scriptCode" style="width:100%;height:300px;background:#1e1e1e;color:#d4d4d4;border:none;font-family:'Courier New',monospace;font-size:12px;resize:vertical;" readonly>
+(async () => {
+  console.log('%c🚀 OZON 产品导出工具启动...', 'color:#D4912A;font-size:16px;font-weight:bold;');
+
+  const CLIENT_ID = '3072965';
+  const API_KEY = '063f2cdd-392d-4855-9679-2daee5c76319';
+  const API_BASE = 'https://api-seller.ozon.ru';
+
+  // Step 1: Get all product SKUs
+  console.log('📦 正在获取产品列表...');
+  let allProducts = [];
+  let lastId = '';
+  let total = 0;
+
+  for (let page = 0; page < 20; page++) {
+    const listRes = await fetch(`${API_BASE}/v2/product/list`, {
+      method: 'POST',
+      headers: {
+        'Client-Id': CLIENT_ID,
+        'Api-Key': API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        filter: { visibility: 'ALL' },
+        limit: 1000,
+        last_id: lastId
+      })
+    });
+
+    if (!listRes.ok) {
+      const errText = await listRes.text();
+      console.error(`❌ 获取产品列表失败: HTTP ${listRes.status}`, errText);
+      throw new Error(`API错误 ${listRes.status}: ${errText}`);
+    }
+
+    const listData = await listRes.json();
+    const items = listData.result?.items || [];
+    total = listData.result?.total || 0;
+
+    if (items.length === 0) {
+      console.log(`✅ 第 ${page + 1} 页无更多产品`);
+      break;
+    }
+
+    allProducts.push(...items);
+    console.log(`📄 第 ${page + 1} 页: 获取到 ${items.length} 个产品 (累计 ${allProducts.length}/${total})`);
+
+    if (listData.result?.last_id) {
+      lastId = listData.result.last_id;
+    } else {
+      break;
+    }
+
+    // Small delay between requests
+    await new Promise(r => setTimeout(r, 300));
+  }
+
+  console.log(`✅ 共获取到 ${allProducts.length} 个产品 SKU`);
+
+  // Step 2: Get detailed info for each product (in batches)
+  console.log('📋 正在获取产品详情（含图片和价格）...');
+  const detailedProducts = [];
+  const batchSize = 100;
+
+  for (let i = 0; i < allProducts.length; i += batchSize) {
+    const batch = allProducts.slice(i, i + batchSize);
+    const skus = batch.map(p => p.product_id || p.sku);
+
+    const infoRes = await fetch(`${API_BASE}/v2/product/info/list`, {
+      method: 'POST',
+      headers: {
+        'Client-Id': CLIENT_ID,
+        'Api-Key': API_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ sku: skus })
+    });
+
+    if (!infoRes.ok) {
+      const errText = await infoRes.text();
+      console.error(`❌ 获取产品详情失败: HTTP ${infoRes.status}`, errText);
+      // Try v1 endpoint as fallback
+      for (const sku of skus) {
+        try {
+          const singleRes = await fetch(`${API_BASE}/v1/product/info`, {
+            method: 'POST',
+            headers: {
+              'Client-Id': CLIENT_ID,
+              'Api-Key': API_KEY,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ sku: sku })
+          });
+          if (singleRes.ok) {
+            const singleData = await singleRes.json();
+            if (singleData.result) detailedProducts.push(singleData.result);
+          }
+        } catch(e) { /* skip */ }
+        await new Promise(r => setTimeout(r, 100));
+      }
+    } else {
+      const infoData = await infoRes.json();
+      const items = infoData.result?.items || infoData.result || [];
+      detailedProducts.push(...items);
+    }
+
+    console.log(`📦 产品详情: ${Math.min(i + batchSize, allProducts.length)}/${allProducts.length}`);
+
+    // Small delay
+    await new Promise(r => setTimeout(r, 500));
+  }
+
+  console.log(`✅ 获取到 ${detailedProducts.length} 个产品详情`);
+
+  // Step 3: Process and format data
+  console.log('🔧 正在处理产品数据...');
+  const formatted = detailedProducts.map(p => {
+    // Extract images
+    const images = [];
+    if (p.images) {
+      p.images.forEach(img => {
+        if (typeof img === 'string') images.push(img);
+        else if (img.url) images.push(img.url);
+        else if (img.link) images.push(img.link);
+      });
+    }
+    if (p.primary_image && !images.includes(p.primary_image)) {
+      images.unshift(p.primary_image);
+    }
+
+    // Extract price
+    let price = 0;
+    let oldPrice = 0;
+    if (p.price) {
+      price = parseFloat(p.price.price || p.price.current || 0);
+      oldPrice = parseFloat(p.price.old_price || p.price.marketing_price || 0);
+    }
+    if (p.commissions) {
+      // Sometimes price is in different structure
+    }
+
+    // Extract name
+    const name = p.name || p.title || '';
+
+    // Extract category
+    const category = p.category_name || p.type || '';
+
+    return {
+      name: name,
+      sku: p.sku || p.product_id || '',
+      fbs_sku: p.fbs_sku || p.offer_id || '',
+      category: category,
+      price: price,
+      old_price: oldPrice,
+      images: images,
+      description: p.description || '',
+      barcode: p.barcode || '',
+      weight: p.weight || 0,
+      length: p.dimensions?.length || 0,
+      width: p.dimensions?.width || 0,
+      height: p.dimensions?.height || 0,
+      stocks: p.stocks || {}
+    };
+  });
+
+  // Step 4: Download as JSON
+  const exportData = {
+    export_date: new Date().toISOString(),
+    seller: 'etovei-3072965',
+    total_products: formatted.length,
+    products: formatted
+  };
+
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `etovei_ozon_products_${Date.now()}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  console.log(`%c✅ 导出完成！共 ${formatted.length} 个产品`, 'color:#2D5F3F;font-size:18px;font-weight:bold;');
+  console.log(`📁 JSON 文件已下载到你的电脑`);
+  console.log(`📊 产品摘要:`);
+  formatted.forEach((p, i) => {
+    console.log(`  ${i+1}. ${p.name} | ${p.price}₽ | 图片:${p.images.length}张`);
+  });
+
+  return formatted;
+})();
+</textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">4</div>
+                <div class="step-content">
+                    <h3>等待脚本运行完成</h3>
+                    <p>脚本会自动：</p>
+                    <div class="info-box">
+                        1. 获取全部 113 个产品 SKU<br>
+                        2. 批量获取每个产品的详情（名称、价格、图片 URL）<br>
+                        3. 自动下载一个 JSON 文件到你的电脑
+                    </div>
+                    <div class="alert">
+                        <strong>⏱️ 预计耗时：</strong>约 30-60 秒（取决于产品数量和网络速度）<br>
+                        <strong>⚠️ 注意：</strong>运行过程中请勿关闭浏览器页面。如果浏览器弹出警告"需要手动输入"，在控制台输入 <kbd>允许粘贴</kbd> 后再粘贴代码。
+                    </div>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-num">5</div>
+                <div class="step-content">
+                    <h3>将下载的 JSON 文件发给我</h3>
+                    <p>JSON 文件会自动下载到你的「下载」文件夹，文件名类似：</p>
+                    <div class="code-block">etovei_ozon_products_1234567890.json</div>
+                    <p>请把这个文件拖拽到对话窗口发给我，或者告诉我文件路径。</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <strong>收到 JSON 文件后，我会立即：</strong><br>
+                ✅ 解析全部 113 个产品数据<br>
+                ✅ 下载所有产品图片到本地<br>
+                ✅ 将所有产品上架到 etovei.com 独立站（折扣价 = 原价 × 70%）<br>
+                ✅ 为每个产品配对实际图片<br>
+                ✅ 重新部署网站上线
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="color:#2D5F3F;margin-bottom:15px;">📋 常见问题</h3>
+            <div style="margin-bottom:12px;">
+                <strong>Q: 控制台提示 "不允许粘贴" 怎么办？</strong><br>
+                <span style="color:#555;font-size:14px;">A: 在控制台中输入 <code>允许粘贴</code> 或 <code>allow pasting</code>，然后再粘贴代码。</span>
+            </div>
+            <div style="margin-bottom:12px;">
+                <strong>Q: 提示 CORS 错误或网络错误怎么办？</strong><br>
+                <span style="color:#555;font-size:14px;">A: 确保你是在 seller.ozon.ru 页面上打开的控制台，而不是在其他网站。如果仍然报错，尝试关闭 VPN 后重试（部分 VPN 可能干扰 API 请求）。</span>
+            </div>
+            <div style="margin-bottom:12px;">
+                <strong>Q: 运行后只获取到部分产品怎么办？</strong><br>
+                <span style="color:#555;font-size:14px;">A: 脚本会自动分页获取，如果中途出错，可以重新运行。已下载的 JSON 可以先发给我，我会用已有数据更新网站。</span>
+            </div>
+            <div>
+                <strong>Q: JSON 文件里包含什么数据？</strong><br>
+                <span style="color:#555;font-size:14px;">A: 每个产品包含：名称、SKU、价格、原价、图片 URL 列表、描述、分类、条形码、库存等信息。</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyCode() {
+            const textarea = document.getElementById('scriptCode');
+            textarea.select();
+            document.execCommand('copy');
+            const btn = document.querySelector('.copy-btn');
+            btn.textContent = '已复制 ✓';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = '复制代码';
+                btn.classList.remove('copied');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
